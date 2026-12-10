@@ -1,0 +1,32 @@
+⚠ [9047/9050] Built Challenge (14s)
+warning: Challenge.lean:88:8: declaration uses `sorry`
+warning: Challenge.lean:91:8: declaration uses `sorry`
+warning: Challenge.lean:112:8: declaration uses `sorry`
+warning: Challenge.lean:116:8: declaration uses `sorry`
+warning: Challenge.lean:122:8: declaration uses `sorry`
+⚠ [9048/9050] Built Solution (15s)
+warning: Solution.lean:458:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+ℹ [9049/9050] Built Verify (3.6s)
+info: Verify.lean:11:0: 'WildForm.wildFormAt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:12:0: 'WildForm.statement_iff_wild' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:13:0: 'WildForm.rad_mul_wildIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:14:0: 'WildForm.wildIndex_dvd_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:15:0: 'AbcLattice.fermat_baseline' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:16:0: 'AbcLattice.dvd_rad_mul_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:17:0: 'AbcLattice.le_rad_mul_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:18:0: 'AbcLattice.dvd_rad_mul_wieferich_mul_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:19:0: 'Descent.descent_induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:20:0: 'Descent.slope_two_of_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:21:0: 'Descent.abc_of_descent_alone' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:22:0: 'Descent.sqrt_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:23:0: 'Descent.abc_sqrt_of_descent_alone' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:24:0: 'Descent.weak_descent_induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:25:0: 'Descent.doubling' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (9050 jobs).

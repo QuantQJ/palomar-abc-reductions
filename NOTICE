@@ -1,0 +1,14 @@
+palomar-abc-reductions
+Copyright 2026 James Campbell Ross Stuart Kerr (QuantQJ)
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+Built on Mathlib (https://github.com/leanprover-community/mathlib4), Apache-2.0.
+
+Challenge.lean and Solution.lean reproduce, in the namespace AbcInequalityRationals, the
+definitions of the file AbcInequalityRationals.lean by Levent Alpöge
+(sha256 3272d992967acfe7799c9d401e6b77ae1fe6ff5dc43827cfd61ddfb9d7e8f1af), one of 41 statement
+files he shared publicly (https://x.com/__alpoge__/status/2130080183470411888; mirrored at
+https://huggingface.co/datasets/nielsr/alpoge-lean-statements). Those definitions are his. No
+licence was stated for that file; they are reproduced here with attribution so that the theorems
+of this repository refer to his statement exactly. The Apache-2.0 licence of this repository
+covers the rest of the repository and does not purport to license his text.

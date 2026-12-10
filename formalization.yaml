@@ -1,0 +1,114 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: "Two reductions of the abc inequality"
+  description: >-
+    Lean 4 / Mathlib proofs of two reductions of the explicit abc inequality
+    AbcInequalityRationals.Statement of L. Alpöge's statement file: for every n and all coprime
+    positive integers a, b with c = a + b, c <= T(3, 12n+90) * rad(abc)^(1 + 1/(n+1)), T an
+    iterated exponential. (1) The statement is equivalent, with the same constants, to an upper
+    bound for the wild index w(a+b) = (a+b)/rad(a+b) by rad(ab)^(1+eps) * rad(a+b)^eps; and for odd
+    c, w(c) divides the determinant of every nonsingular integer matrix whose rows are
+    multiplicative relations up to sign, modulo c, among integers x_j >= 2 prime to c, provided
+    that for each prime p dividing c some x_j has v_p(x_j^(p-1) - 1) = 1. (2) A descent
+    hypothesis DescentAt e (every coprime triple has a companion triple whose log-radical is at
+    most 2 log rad(abc) - log c + e and whose log-height is at least log rad(abc) - e) implies
+    c <= exp(e) * exp(3en) * rad(abc)^(1 + 1/(n+1)) for every n and
+    log c - log rad(abc) <= 2 sqrt(3e log rad(abc)) + e; an abstract version allows the radical to
+    drop by a fraction theta > 0 of the excess. The abc inequality, the wild-index bound and the
+    descent hypothesis are not proved.
+  authors:
+    - James Campbell Ross Stuart Kerr
+  responsible_maintainers:
+    - James Campbell Ross Stuart Kerr
+  license: Apache-2.0
+classification:
+  arxiv:
+    - math.NT
+  msc2020:
+    - 11D75
+    - 11J25
+sources:
+  - title: "Two Lean-verified reductions of the abc inequality"
+    authors:
+      - James Campbell Ross Stuart Kerr
+    type: paper
+    location: "paper/abc_reductions.pdf in this repository"
+    relationship: formalizes
+    note: >-
+      Written together with the Lean development. Theorems 2, 4, 7, 8 and Propositions 3, 9 of the
+      paper are formalized; its Lean section maps each to a declaration. Forms (D) and (L) of its
+      Problem 5, the record-function paragraph and the computation are not formalized.
+related_formalizations:
+  - id: https://huggingface.co/datasets/nielsr/alpoge-lean-statements/blob/main/statements_only/AbcInequalityRationals.lean
+    relationship: builds-on
+    note: >-
+      Source of the statement, by Levent Alpöge (shared at
+      https://x.com/__alpoge__/status/2130080183470411888). Its definitions naturalRadical,
+      NaturalInequalityAt, tower, AbcInequality and Statement are copied into Challenge.lean and
+      Solution.lean; its import line and its last declaration (theorem statement : Statement :=
+      sorry) are omitted.
+automation:
+  methods:
+    - method: agent
+      models:
+        - Claude Fable 5.2
+      framework: Claude Code
+      tool_setup: >-
+        An AI coding agent working in a local Lean 4 / Mathlib checkout, directed by the author:
+        Lean proofs, the paper, the computation scripts and the packaging.
+  notes: >-
+    A mix of human direction and AI agents. The Lean proofs were written by an AI coding agent and
+    compiled locally.
+status:
+  scope: >-
+    Five theorems: WildForm.statement_iff_wild, WildForm.wildIndex_dvd_det,
+    Descent.abc_of_descent_alone, Descent.abc_sqrt_of_descent_alone,
+    Descent.weak_descent_induction. The abc inequality itself is out of scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: WildForm.statement_iff_wild
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: WildForm.wildIndex_dvd_det
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: Descent.abc_of_descent_alone
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: Descent.abc_sqrt_of_descent_alone
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: Descent.weak_descent_induction
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+fidelity:
+  divergences: >-
+    None relative to the source statement file: its definitions are copied character for character.
+    The radical in the wild-index and descent statements is the source's naturalRadical. In
+    DescentAt the companion is required to have log-height at least log rad(abc) - e; the abstract
+    theorem weak_descent_induction does not need this.
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Mechanical checks recorded in verification/: full build and axioms of fifteen theorems.
+    Comparator was not run locally. The Lean proofs have not been reviewed by a third party.
+acknowledgements: >-
+  Built on Lean 4 and Mathlib. The abc statement is from Levent Alpöge's statement files.

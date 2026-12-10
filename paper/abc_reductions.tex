@@ -1,0 +1,166 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\rad}{rad}
+\newcommand{\w}{\mathrm{w}}
+\title[Two Lean-verified reductions of the abc inequality]{Two Lean-verified reductions\\ of the abc inequality}
+\author{James Campbell Ross Stuart Kerr}
+\date{December 10, 2026}
+\begin{document}
+\begin{abstract}
+We give two reductions of the explicit abc inequality stated by Alp\"oge, both checked in Lean~4 with Mathlib.
+First, the inequality is equivalent, constant for constant, to an upper bound for the wild index
+$\w(a+b)=(a+b)/\rad(a+b)$, and $\w(c)$ divides the determinant of every nonsingular matrix of multiplicative
+relations modulo $c$. Second, a single descent hypothesis (every triple has a companion whose radical is smaller
+by the excess and whose excess is nearly the same) implies the inequality at every exponent $1+1/(n+1)$ and the
+bound $c\le e^{e_0}\rad(abc)\exp\bigl(2\sqrt{3e_0\log\rad(abc)}\bigr)$. The wild-index bound and the descent
+hypothesis are stated as open problems. We include computations on the $606$
+triples with $\rad(abc)<c\le 200000$.
+\end{abstract}
+\maketitle
+
+\section{The statement}
+Write $\rad(m)$ for the product of the primes dividing $m$, and $T(0,x)=x$, $T(h+1,x)=2^{T(h,x)}$.
+Alp\"oge's file \texttt{AbcInequalityRationals.lean} states:
+
+\medskip
+\noindent\textbf{(ABC)} For every $n\ge 0$ and all coprime positive integers $a,b$ with $c=a+b$,
+\[ c\le T(3,12n+90)\cdot \rad(abc)^{1+1/(n+1)} . \]
+
+\section{The wild index}
+\begin{definition} $\w(c)=\prod_{p\mid c}p^{\,v_p(c)-1}$, so that $\rad(c)\,\w(c)=c$. \end{definition}
+For odd $c$, $\w(c)$ is the order of the kernel of $(\mathbb Z/c)^\times\to(\mathbb Z/\rad(c))^\times$.
+
+\begin{theorem}\label{t1} Let $\varepsilon,K$ be real. The following are equivalent.
+\begin{enumerate}
+\item $c\le K\,\rad(abc)^{1+\varepsilon}$ for all coprime positive $a,b$ with $c=a+b$.
+\item $\w(c)\le K\,\rad(ab)^{1+\varepsilon}\,\rad(c)^{\varepsilon}$ for all coprime positive $a,b$ with $c=a+b$.
+\end{enumerate}
+In particular \textup{(ABC)} is equivalent to \textup{(2)} with $\varepsilon=1/(n+1)$, $K=T(3,12n+90)$ for every $n$.
+\end{theorem}
+\begin{proof} Since $\gcd(ab,c)=1$, $\rad(abc)=\rad(ab)\rad(c)$, and $c=\rad(c)\w(c)$. Divide (1) by $\rad(c)>0$.
+\end{proof}
+
+\section{The relation lattice}
+Let $c$ be odd, $x_1,\dots,x_t\ge 2$ integers prime to $c$, and $M\in M_t(\mathbb Z)$ with $\det M\ne0$ whose rows
+are relations up to sign: $\bigl(\prod_j x_j^{M_{ij}}\bigr)^2=1$ in $(\mathbb Z/c)^\times$ for every $i$.
+
+\begin{proposition}\label{lte} Let $p$ be an odd prime, $g\ge2$, $m\ge 1$ with $p\mid g^m+1$. Then
+$v_p(g^m+1)=v_p(g^{p-1}-1)+v_p(m)$.
+\end{proposition}
+
+\begin{theorem}\label{t2} Suppose that for every prime $p\mid c$ some $x_j$ has $v_p(x_j^{p-1}-1)=1$. Then
+$c\mid\rad(c)\,|\det M|$; equivalently $\w(c)\mid\det M$, and $c\le\rad(c)\,|\det M|$.
+Without that hypothesis, $c\mid \rad(c)\cdot\prod_{p\mid c}p^{\,v_p(x_j^{p-1}-1)-1}\cdot|\det M|$ for each $j$.
+\end{theorem}
+\begin{proof}[Sketch] Multiplying the relations by the adjugate of $M$ gives $x_j^{2\det M}=1$ modulo $c$,
+so the order of $x_j$ divides $2\det M$. Proposition~\ref{lte} computes the $p$-part of that order.
+\end{proof}
+
+For $a+b=c$ the equation gives the relation $(a/b)^2\equiv 1$ among the primes of $ab$. By
+Theorems~\ref{t1} and~\ref{t2}, (ABC) for such $c$ follows from a nonsingular relation matrix with
+$|\det M|\le K\,\rad(ab)^{1+\varepsilon}\rad(c)^{\varepsilon}$.
+
+\section{The remaining bound}
+\begin{problem}\label{pb} Prove statement \textup{(2)} of Theorem~\ref{t1} with $\varepsilon=1/(n+1)$, $K=T(3,12n+90)$.
+\end{problem}
+Two further forms, not formalized:
+\begin{itemize}
+\item[(D)] (determinant) a nonzero integer $D$, divisible by $\w(a)\w(b)\w(c)$, with $|D|\le K\,ab\,c^{\varepsilon}$, which gives
+$c^{1-\varepsilon}\le K\rad(abc)$; this is the shape of the Wronskian in the Mason--Stothers theorem.
+\item[(L)] ($p$-adic logarithms) for coprime $A,B$,
+\[\sum_{p\mid A+B,\ p>2}\bigl(v_p(\log_p(-A/B))-1\bigr)\log p\ \le\ (1+\varepsilon)\sum_{q\mid AB}\log q+\varepsilon\sum_{p\mid A+B}\log p+\log K,\]
+because $v_p(\log_p(-A/B))=v_p(A+B)$ for odd $p\mid A+B$.
+\end{itemize}
+In the form (L) the relations $m$ with $\prod q^{m_q}\equiv\pm1 \pmod c$ are those satisfying one linear congruence
+$\sum_q m_q\ell_q\equiv 0 \pmod{\w(c)}$, where $\ell_q$ is assembled from the $\log_p q$, $p\mid c$.
+
+
+\section{Descent}
+For a coprime triple $t=(a,b,c)$, $a+b=c$, write $h(t)=\log c$, $r(t)=\log\rad(abc)$, and call $h-r$ the \emph{excess}.
+
+\begin{definition}\label{dd} Let $e\ge 0$. $\mathrm{Descent}(e)$ is the statement: for every coprime triple $t$ there is a
+coprime triple $t'$ with
+\[ r(t')\le 2r(t)-h(t)+e,\qquad h(t')\ge r(t)-e. \]
+\end{definition}
+The first inequality says the radical drops by the excess; together they give $h(t')-r(t')\ge h(t)-r(t)-2e$.
+The companion $t'$ is only required to exist; no upper bound is placed on its height.
+
+\begin{theorem}\label{t3} Assume $\mathrm{Descent}(e)$. Then for all coprime $a+b=c$:
+\begin{enumerate}
+\item $c\le e^{e}\rad(abc)^2$;
+\item $c\le e^{e}e^{3en}\rad(abc)^{1+1/(n+1)}$ for every $n\ge 0$;
+\item if $e>0$, $\ \log c-\log\rad(abc)\le 2\sqrt{3e\log\rad(abc)}+e$.
+\end{enumerate}
+\end{theorem}
+\begin{proof} (1) Since $r(t')\ge 0$, the first inequality gives $h\le 2r+e$.
+(2) Induction on $n$, the case $n=0$ being (1). If $h-r\le r/(n+1)+C_n$ for all triples, apply this to $t'$:
+\[ h(t)-r(t)-2e\le \frac{r(t')}{n+1}+C_n\le \frac{2r(t)-h(t)+e}{n+1}+C_n , \]
+and solve for $h(t)-r(t)$ to get $h-r\le r/(n+2)+C_n+3e$.
+(3) Take $n=\lfloor\sqrt{r/3e}\rfloor$ in (2).
+\end{proof}
+
+\begin{theorem}[weak descent]\label{t4} Let $h,r$ be real functions on a set, $D$ a self-map, $\theta>0$, $e,C\ge 0$, with
+$h-r\le r+C$, $\ r\circ D\le r-\theta(h-r)+e$ and $(h-r)\circ D\ge (h-r)-e$. Then for every $n\ge 0$
+\[ h-r\le \frac{r}{1+n\theta}+C+2en . \]
+\end{theorem}
+So a companion whose radical drops by any fixed fraction $\theta$ of the excess still gives every exponent $>1$.
+
+\begin{proposition}[excess moves up]\label{pd} If $a+b=c$ is a coprime triple then so is $a^2+b(2a+b)=c^2$, and
+$\rad\bigl(a^2\,b(2a+b)\,c^2\bigr)\le \rad(abc)(2a+b)$. Hence its excess is at least $h-r-\log 2$, at height $2h$.
+\end{proposition}
+Descent is the converse direction: moving excess down in the radical.
+
+\subsection*{The record function} Let $N(\rho)$ be the largest excess of a coprime triple with $r\le\rho$; it is finite and
+nondecreasing. Theorem~\ref{t4} places no condition on the companion's height, and its hypotheses with $\theta=1$, $C=e$
+hold as soon as $N(\rho-N(\rho)+e)\ge N(\rho)-e$ at every $\rho$ where $N$ increases: the record excess does not jump.
+(Definition~\ref{dd} asks in addition that the companion have height at least $r-e$; this is not needed for the conclusions.)
+
+\subsection*{Computation} There are $606$ coprime triples with $\rad(abc)<c\le 200000$. Within this set, the least $e$
+for which every triple has a companion is $1.44$ in the sense of Definition~\ref{dd} and $2.13$ in the sense of
+Theorem~\ref{t4} with $\theta=1$; the extreme case for both is $7^3+3^{10}=2^{11}\cdot 29$. A companion need not share
+primes with the triple it serves: for $1+239^2=2\cdot13^4$ and $e=1$, the triple $3+5^3=2^7$ is a companion in the
+sense of Theorem~\ref{t4} and shares only the prime $2$.
+
+\begin{problem}\label{pb2} Prove $\mathrm{Descent}(e)$ for some $e\ge 0$, or the hypotheses of Theorem~\ref{t4} for
+coprime triples with some $\theta>0$. \end{problem}
+
+\section{Lean}
+Lean 4.35.0 with Mathlib; file \texttt{Solution.lean} of the repository
+\begin{center}\texttt{https://github.com/QuantQJ/palomar-abc-reductions}\end{center}
+Every theorem below depends only on the axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}. The file contains Alp\"oge's
+statement file verbatim, without its final \texttt{sorry} line, and uses its definitions \texttt{naturalRadical} and
+\texttt{NaturalInequalityAt}.
+
+\smallskip
+{\small\begin{tabular}{ll}
+Theorem~\ref{t1} & \texttt{WildForm.wildFormAt\_iff}, \texttt{WildForm.statement\_iff\_wild}\\
+$\rad(c)\w(c)=c$ & \texttt{WildForm.rad\_mul\_wildIndex}\\
+Proposition~\ref{lte} & \texttt{AbcLattice.fermat\_baseline}\\
+Theorem~\ref{t2} & \texttt{AbcLattice.dvd\_rad\_mul\_det}, \texttt{AbcLattice.le\_rad\_mul\_det},\\
+ & \texttt{AbcLattice.dvd\_rad\_mul\_wieferich\_mul\_det},\\
+ & \texttt{WildForm.wildIndex\_dvd\_det}\\
+Definition~\ref{dd} & \texttt{Descent.DescentAt}\\
+Theorem~\ref{t3}(1) & \texttt{Descent.slope\_two\_of\_descent}\\
+Theorem~\ref{t3}(2) & \texttt{Descent.descent\_induction}, \texttt{Descent.abc\_of\_descent\_alone}\\
+Theorem~\ref{t3}(3) & \texttt{Descent.sqrt\_form}, \texttt{Descent.abc\_sqrt\_of\_descent\_alone}\\
+Theorem~\ref{t4} & \texttt{Descent.weak\_descent\_induction}\\
+Proposition~\ref{pd} & \texttt{Descent.doubling}
+\end{tabular}}
+
+\smallskip
+Not formalized: forms (D) and (L) of Problem~\ref{pb}, the record-function paragraph, and the computation
+(scripts \texttt{companions.py}, \texttt{check\_paper\_numbers.py}).
+
+\subsection*{Acknowledgement} The Lean development and this note were prepared with the assistance of AI systems;
+every formal statement is checked by the Lean kernel.
+
+\end{document}

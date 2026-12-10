@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WildForm.statement_iff_wild",
+    "WildForm.wildIndex_dvd_det",
+    "Descent.abc_of_descent_alone",
+    "Descent.abc_sqrt_of_descent_alone",
+    "Descent.weak_descent_induction"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
