@@ -6,7 +6,8 @@ Two reductions of the abc inequality, proved in Lean 4 with Mathlib, for the exp
 > for every `n ≥ 0` and all coprime positive integers `a`, `b` with `c = a + b`,
 > `c ≤ T(3, 12n + 90) · rad(abc)^(1 + 1/(n+1))`, where `T(0, x) = x`, `T(h+1, x) = 2^T(h, x)`.
 
-The paper is `paper/abc_reductions.pdf`.
+The paper is `paper/abc_reductions.pdf`, doi:[10.5281/zenodo.25063551](https://doi.org/10.5281/zenodo.25063551).
+The sources at tag `v1.0` are archived as doi:[10.5281/zenodo.25063877](https://doi.org/10.5281/zenodo.25063877).
 
 ## What is proved
 
